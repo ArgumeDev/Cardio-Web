@@ -1,3 +1,35 @@
+
+/* =====================================
+   VARIABLES DE TEMA
+===================================== */
+
+:root,
+:root[data-theme="dark"] {
+  --page-bg: #060b16;
+  --page-card-bg: rgba(15, 23, 42, 0.85);
+  --page-card-secondary: #111c30;
+  --page-text: #f8fafc;
+  --page-text-secondary: #cbd5e1;
+  --page-muted: #94a3b8;
+  --page-border: rgba(255, 255, 255, 0.08);
+  --page-shadow: rgba(0, 0, 0, 0.3);
+}
+
+:root[data-theme="light"] {
+  --page-bg: #f1f5f9;
+  --page-card-bg: #ffffff;
+  --page-card-secondary: #eaf0f8;
+  --page-text: #172033;
+  --page-text-secondary: #475569;
+  --page-muted: #64748b;
+  --page-border: rgba(15, 23, 42, 0.12);
+  --page-shadow: rgba(15, 23, 42, 0.08);
+}
+
+/* =====================================
+   CONTENEDOR GENERAL
+===================================== */
+
 .page-container {
   width: 100%;
   min-height: calc(100vh - 82px);
@@ -13,7 +45,9 @@
       rgba(37, 99, 235, 0.1) 0%,
       transparent 40%
     ),
-    #060b16;
+    var(--page-bg);
+  color: var(--page-text);
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 .page-header {
@@ -38,14 +72,18 @@
   font-size: clamp(2.2rem, 3.5vw, 3.2rem);
   font-weight: 800;
   margin: 0.85rem 0;
+  color: var(--page-text);
 }
 
 .page-header p {
-  color: #94a3b8;
+  color: var(--page-muted);
   font-size: 1.1rem;
 }
 
-/* --- Misión y Visión --- */
+/* =====================================
+   MISIÓN Y VISIÓN
+===================================== */
+
 .mv-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -55,12 +93,13 @@
 }
 
 .mv-card {
-  background: rgba(15, 23, 42, 0.75);
+  background: var(--page-card-bg);
   padding: 3rem;
   border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--page-border);
   border-left: 5px solid #e11d48;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 20px 40px var(--page-shadow);
+  transition: background 0.3s ease, border 0.3s ease;
 }
 
 .mv-icon {
@@ -71,16 +110,19 @@
 .mv-card h2 {
   font-size: 1.75rem;
   margin-bottom: 1rem;
-  color: #ffffff;
+  color: var(--page-text);
 }
 
 .mv-card p {
-  color: #cbd5e1;
+  color: var(--page-text-secondary);
   line-height: 1.8;
   font-size: 1.08rem;
 }
 
-/* --- Servicios --- */
+/* =====================================
+   SERVICIOS
+===================================== */
+
 .servicios-layout {
   display: grid;
   grid-template-columns: 2.4fr 1fr;
@@ -95,27 +137,27 @@
 }
 
 .servicio-card {
-  background: rgba(15, 23, 42, 0.75);
+  background: var(--page-card-bg);
   padding: 1.75rem;
   border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--page-border);
   transition: all 0.25s ease;
 }
 
 .servicio-card:hover {
   transform: translateY(-5px);
   border-color: rgba(225, 29, 72, 0.5);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 12px 24px var(--page-shadow);
 }
 
 .servicio-card h3 {
-  color: #ffffff;
+  color: var(--page-text);
   font-size: 1.15rem;
   margin-bottom: 0.65rem;
 }
 
 .servicio-card p {
-  color: #94a3b8;
+  color: var(--page-muted);
   font-size: 0.92rem;
   line-height: 1.6;
 }
@@ -125,7 +167,7 @@
   padding: 2.25rem;
   border-radius: 20px;
   border: 1px solid rgba(56, 189, 248, 0.2);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 20px 40px var(--page-shadow);
   position: sticky;
   top: 110px;
 }
@@ -151,12 +193,12 @@
 .especialista-lista li {
   font-size: 1.05rem;
   font-weight: 600;
-  color: #f8fafc;
+  color: var(--page-text);
   display: flex;
   align-items: center;
   gap: 0.85rem;
   padding-bottom: 0.85rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--page-border);
 }
 
 .check-bullet {
@@ -164,12 +206,9 @@
   font-weight: bold;
 }
 
-@media (max-width: 1024px) {
-  .mv-grid,
-  .servicios-layout {
-    grid-template-columns: 1fr;
-  }
-}
+/* =====================================
+   EDICIÓN DE SERVICIOS
+===================================== */
 
 .servicio-edit-row {
   display: flex;
@@ -220,6 +259,10 @@
   margin-top: 10px;
 }
 
+/* =====================================
+   EDICIÓN DE ESTUDIOS
+===================================== */
+
 .agregar-estudio-wrapper {
   display: flex;
   justify-content: center;
@@ -263,4 +306,66 @@
 
 .estudio-visual-card.is-editing {
   position: relative;
+}
+
+/* =====================================
+   PÁGINA DE SERVICIOS - DISEÑO ACTUAL
+===================================== */
+
+.estudio-visual-card {
+  background: var(--page-card-bg);
+  border: 1px solid var(--page-border);
+  box-shadow: 0 10px 30px var(--page-shadow);
+  transition: background 0.3s ease, border 0.3s ease;
+}
+
+.estudio-red-title {
+  color: var(--page-text);
+}
+
+.estudio-description-text {
+  color: var(--page-text-secondary);
+}
+
+.nuestros-servicios-block {
+  background: var(--page-card-bg);
+  color: var(--page-text);
+  border: 1px solid var(--page-border);
+  box-shadow: 0 10px 30px var(--page-shadow);
+}
+
+.nuestros-servicios-header h2 {
+  color: var(--page-text);
+}
+
+.servicios-bullet-list li {
+  color: var(--page-text-secondary);
+}
+
+.especialista-side-box {
+  background: var(--page-card-secondary);
+  border: 1px solid var(--page-border);
+}
+
+.especialista-right-list li {
+  color: var(--page-text);
+}
+
+.latido-slogan-box {
+  color: var(--page-text);
+}
+
+.latido-slogan {
+  color: var(--page-text);
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 1024px) {
+  .mv-grid,
+  .servicios-layout {
+    grid-template-columns: 1fr;
+  }
 }
