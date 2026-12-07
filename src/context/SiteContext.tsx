@@ -237,33 +237,52 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (!saved) return DEFAULT_CONTENT;
 
     const savedContent = JSON.parse(saved) as Partial<ContentType>;
-    const estudiosActualizados = DEFAULT_CONTENT.estudiosVisuales.map((estudioNuevo) => {
-      const estudioGuardado = savedContent.estudiosVisuales?.find(
-        (estudio) => estudio.id === estudioNuevo.id
-      );
-      const descripcionAnterior: Record<string, string> = {
-        '1': '.',
-        '2': 'Monitorea el ritmo del corazón durante las actividades cotidianas para identificar cambios a lo largo del día.',
-        '3': 'Utiliza ultrasonido para observar la estructura del corazón y valorar su funcionamiento.',
-        '4': 'Evalúa la respuesta del corazón al ejercicio bajo supervisión médica.',
-        '5': 'Registra la presión arterial a intervalos durante las actividades habituales y el descanso.',
-        '6': 'Procedimiento para colocar un dispositivo que ayuda a regular el ritmo cardíaco cuando está indicado.',
-        '7': 'Permite observar las arterias del corazón y, según la valoración médica, realizar un tratamiento durante el procedimiento.',
-        '8': 'Programa supervisado de ejercicio y acompañamiento para apoyar la recuperación y el cuidado cardiovascular.'
-      };
+    const estudiosGuardados = savedContent.estudiosVisuales ?? [];
 
-      return {
-        ...estudioGuardado,
-        ...estudioNuevo,
-        titulo: estudioGuardado?.titulo ?? estudioNuevo.titulo,
-        descripcion: !estudioGuardado?.descripcion ||
-          estudioGuardado.descripcion === descripcionAnterior[estudioNuevo.id] ||
+    const estudiosActualizados = [
+      ...DEFAULT_CONTENT.estudiosVisuales.map((estudioNuevo) => {
+        const estudioGuardado = estudiosGuardados.find(
+          (estudio) => estudio.id === estudioNuevo.id
+        );
+
+        const descripcionAnterior: Record<string, string> = {
+          '1': '.',
+          '2': 'Monitorea el ritmo del corazón durante las actividades cotidianas para identificar cambios a lo largo del día.',
+          '3': 'Utiliza ultrasonido para observar la estructura del corazón y valorar su funcionamiento.',
+          '4': 'Evalúa la respuesta del corazón al ejercicio bajo supervisión médica.',
+          '5': 'Registra la presión arterial a intervalos durante las actividades habituales y el descanso.',
+          '6': 'Procedimiento para colocar un dispositivo que ayuda a regular el ritmo cardíaco cuando está indicado.',
+          '7': 'Permite observar las arterias del corazón y, según la valoración médica, realizar un tratamiento durante el procedimiento.',
+          '8': 'Programa supervisado de ejercicio y acompañamiento para apoyar la recuperación y el cuidado cardiovascular.'
+        };
+
+        const descripcionGuardada = estudioGuardado?.descripcion;
+
+        const descripcion =
+          !descripcionGuardada ||
+          descripcionGuardada === descripcionAnterior[estudioNuevo.id] ||
           (estudioNuevo.id === '1' &&
-            estudioGuardado.descripcion === 'Registra la actividad eléctrica del corazón en reposo y ayuda a evaluar el ritmo cardíaco.')
-          ? estudioNuevo.descripcion
-          : estudioGuardado?.descripcion ?? estudioNuevo.descripcion
-      };
-    });
+            descripcionGuardada === 'Registra la actividad eléctrica del corazón en reposo y ayuda a evaluar el ritmo cardíaco.')
+            ? estudioNuevo.descripcion
+            : descripcionGuardada;
+
+        return {
+          ...estudioNuevo,
+          ...estudioGuardado,
+          titulo: estudioGuardado?.titulo ?? estudioNuevo.titulo,
+          imagen: estudioGuardado?.imagen ?? estudioNuevo.imagen,
+          descripcion
+        };
+      }),
+
+      // Conservar los estudios agregados desde el CMS
+      ...estudiosGuardados.filter(
+        (estudioGuardado) =>
+          !DEFAULT_CONTENT.estudiosVisuales.some(
+            (estudioOriginal) => estudioOriginal.id === estudioGuardado.id
+          )
+      )
+    ];
     const trayectoriaItems = savedContent.trayectoriaItems?.map((item) => {
       const defaultItem = DEFAULT_CONTENT.trayectoriaItems.find(({ id }) => id === item.id);
       if (!defaultItem) return item;

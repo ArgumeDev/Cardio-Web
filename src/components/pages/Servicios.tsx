@@ -1,7 +1,13 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { useSite, EditableText, EditableImage } from '../../context/SiteContext';
-
+import {
+  useSite,
+  EditableText,
+  EditableImage,
+  type EstudioVisual
+} from '../../context/SiteContext';
+import { div } from 'framer-motion/m';
+import './Pages.css';
 const Servicios = () => {
   const { content, updateField, isEditing } = useSite();
   const [selectedEstudioId, setSelectedEstudioId] = useState<string | null>(null);
@@ -33,6 +39,43 @@ const Servicios = () => {
     copia[index] = value;
     updateField('listaServicios', copia);
   };
+    // Agregar un nuevo estudio
+  const handleAgregarEstudio = () => {
+    const nuevoEstudio: EstudioVisual = {
+      id: Date.now().toString(),
+      titulo: 'Nuevo estudio',
+      imagen: content.estudiosVisuales[0]?.imagen ?? '',
+      descripcion: 'Escribe aquí la descripción del estudio.'
+    };
+
+    updateField('estudiosVisuales', [
+      ...content.estudiosVisuales,
+      nuevoEstudio
+    ]);
+  };
+
+  // Eliminar un estudio
+  const handleEliminarEstudio = (id: string) => {
+    if (!window.confirm('¿Estás seguro de eliminar este estudio?')) return;
+
+    const nuevosEstudios = content.estudiosVisuales.filter(
+      (estudio) => estudio.id !== id
+    );
+
+    updateField('estudiosVisuales', nuevosEstudios);
+  };
+
+    // Agregar un nuevo servicio
+  const handleAgregarServicio = () => {
+    const copia = [...content.listaServicios, 'Nuevo servicio'];
+    updateField('listaServicios', copia);
+  };
+
+  // Eliminar un servicio
+  const handleEliminarServicio = (index: number) => {
+    const copia = content.listaServicios.filter((_, idx) => idx !== index);
+    updateField('listaServicios', copia);
+  };
 
   return (
     <section className="page-container">
@@ -51,13 +94,24 @@ const Servicios = () => {
       <div className="estudios-visual-grid">
         {content.estudiosVisuales.map((estudio, index) => (
           <motion.article
+            
             key={estudio.id}
             className={`estudio-visual-card${isEditing ? ' is-editing' : ''}`}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: index * 0.06 }}
-          >
+          > {isEditing && (
+              <button
+                type="button"
+                className="btn-eliminar-estudio"
+                onClick={() => handleEliminarEstudio(estudio.id)}
+                title="Eliminar estudio"
+              >
+                ✕
+              </button>
+            )}
             {isEditing ? (
+              
               <div className="estudio-img-wrapper">
                 <EditableImage
                   src={estudio.imagen}
@@ -102,7 +156,17 @@ const Servicios = () => {
           </motion.article>
         ))}
       </div>
-
+      {isEditing && (
+        <div className="agregar-estudio-wrapper">
+          <button
+            type="button"
+            className="btn-agregar-estudio"
+            onClick={handleAgregarEstudio}
+          >
+            + Agregar nuevo estudio
+          </button>
+        </div>
+      )}
       {selectedEstudio && (
         <div
           className="estudio-modal-backdrop"
@@ -141,21 +205,47 @@ const Servicios = () => {
 
         <div className="servicios-split-container">
           <ul className="servicios-bullet-list">
-            {content.listaServicios.map((item, idx) => (
-              <li key={idx}>
-                <span className="blue-dot">•</span>
-                {isEditing ? (
-                  <input
-                    type="text"
-                    value={item}
-                    onChange={(e) => handleServicioListaChange(idx, e.target.value)}
-                    className="cms-editable-input"
-                  />
-                ) : (
-                  <span>{item}</span>
-                )}
-              </li>
-            ))}
+              {content.listaServicios.map((item, idx) => (
+                <li key={idx}>
+                  <span className="blue-dot">•</span>
+
+                  {isEditing ? (
+                    <div className="servicio-edit-row">
+                      <input
+                        type="text"
+                        value={item}
+                        onChange={(e) =>
+                          handleServicioListaChange(idx, e.target.value)
+                        }
+                        className="cms-editable-input"
+                      />
+
+                      <button
+                        type="button"
+                        className="btn-eliminar-servicio"
+                        onClick={() => handleEliminarServicio(idx)}
+                        title="Eliminar servicio"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  ) : (
+                    <span>{item}</span>
+                  )}
+                </li>
+              ))}
+
+              {isEditing && (
+                <li className="agregar-servicio-container">
+                  <button
+                    type="button"
+                    className="btn-agregar-servicio"
+                    onClick={handleAgregarServicio}
+                  >
+                    + Agregar servicio
+                  </button>
+                </li>
+              )}
           </ul>
 
           <div className="especialista-side-box">
