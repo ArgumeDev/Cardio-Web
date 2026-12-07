@@ -26,7 +26,7 @@ export interface TrayectoriaItem {
 }
 
 const DEFAULT_CONTENT = {
-  whatsappDoctor: '522299846742',
+  whatsappDoctor: '525566755028',
   heroSubtitulo: 'CARDIÓLOGO INTERVENCIONISTA Y CARDIÓLOGO REHABILITADOR EN TUXTLA GUTIÉRREZ',
   heroTitulo: 'Dr. José Antonio Citalán Jiménez',
   conoceTitulo: 'Conoce al Dr. Antonio Citalán.',
