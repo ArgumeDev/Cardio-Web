@@ -6,7 +6,6 @@ import {
   EditableImage,
   type EstudioVisual
 } from '../../context/SiteContext';
-import { div } from 'framer-motion/m';
 import './Pages.css';
 const Servicios = () => {
   const { content, updateField, isEditing } = useSite();
